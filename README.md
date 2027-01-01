@@ -1,6 +1,7 @@
 # Terraform Provider PowerDNS GLSB records
 
-![pdns-auth 4.9](https://img.shields.io/badge/pdns_auth%204.9-tested-green) ![pdns-auth 4.8](https://img.shields.io/badge/pdns_auth%204.8-tested-green)
+![pdns-auth 5.1](https://img.shields.io/badge/pdns_auth%205.1-tested-green) 
+![pdns-auth 5.0](https://img.shields.io/badge/pdns_auth%205.0-tested-green) ![pdns-auth 4.9](https://img.shields.io/badge/pdns_auth%204.9-tested-green) ![pdns-auth 4.8](https://img.shields.io/badge/pdns_auth%204.8-tested-green)
 
 A Terraform provider for PowerDNS server to manage LUA records through DNS updates (RFC2136).
 This provider can be to used to have a dynamic behaviour of your PowerDNS server, such as Global Server Load Balancing.

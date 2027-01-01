@@ -23,7 +23,7 @@ jobs:
     strategy:
       matrix:
         go-version: ['1.26', '1.27']
-        pdns: [pdns-auth-50, pdns-auth-52]
+        pdns: [pdns-auth-50, pdns-auth-51]
 
     steps:
     - uses: actions/checkout@v7
@@ -33,7 +33,11 @@ jobs:
 
     - name: Deploy powerdns auth docker image
       run: |
-        sudo docker run -d -p 5353:53/udp -p 5353:53/tcp --name=powerdns --volume=$PWD/testdata/pdns.conf:/etc/powerdns/pdns.d/pdns.conf:ro powerdns/${{ matrix.pdns }}
+        pdns_args=()
+        if [[ "${{ matrix.pdns }}" != "pdns-auth-50" ]]; then
+          pdns_args+=(--enable-lua-record-updates=yes)
+        fi
+        sudo docker run -d -p 5353:53/udp -p 5353:53/tcp --name=powerdns --volume=$PWD/testdata/pdns.conf:/etc/powerdns/pdns.d/pdns.conf:ro powerdns/${{ matrix.pdns }} "${pdns_args[@]}"
         sudo netstat -anp |grep 5353
 
     - name: Configure powerdns
