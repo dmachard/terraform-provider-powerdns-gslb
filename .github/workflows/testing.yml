@@ -23,7 +23,7 @@ jobs:
     strategy:
       matrix:
         go-version: ['1.26', '1.27']
-        pdns: [pdns-auth-50, pdns-auth-55]
+        pdns: [pdns-auth-50, pdns-auth-52]
 
     steps:
     - uses: actions/checkout@v7
