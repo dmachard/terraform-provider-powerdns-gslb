@@ -1,6 +1,7 @@
 # Terraform Provider PowerDNS GLSB records
 
-![pdns-auth 4.9](https://img.shields.io/badge/pdns_auth%204.9-tested-green) ![pdns-auth 4.8](https://img.shields.io/badge/pdns_auth%204.8-tested-green)
+![pdns-auth 5.1](https://img.shields.io/badge/pdns_auth%205.1-tested-green) 
+![pdns-auth 5.0](https://img.shields.io/badge/pdns_auth%205.0-tested-green) ![pdns-auth 4.9](https://img.shields.io/badge/pdns_auth%204.9-tested-green) ![pdns-auth 4.8](https://img.shields.io/badge/pdns_auth%204.8-tested-green)
 
 A Terraform provider for PowerDNS server to manage LUA records through DNS updates (RFC2136).
 This provider can be to used to have a dynamic behaviour of your PowerDNS server, such as Global Server Load Balancing.
@@ -51,14 +52,20 @@ For detailed usage see [provider's documentation page](https://registry.terrafor
 
 ## PowerDNS tuning
 
-Update your `pdns.conf` configuration file  to enable LUA records and DNS update features.
+Update your `pdns.conf` configuration file to enable LUA records and DNS update features.
 
 ```ini
 enable-lua-records=yes
 dnsupdate=yes
 ```
 
-Then enable the `TSIG` mechanism, `AXFR` and `DNSUPDATE` on your dns zone `test.internal`
+PowerDNS 5.1 and later disallow LUA record updates by default. To let this provider manage LUA records through DNS UPDATE, also add:
+
+```ini
+enable-lua-record-updates=yes
+```
+
+Then enable the `TSIG` mechanism, `AXFR` and `DNSUPDATE` on your DNS zone `test.internal`
 
 ```bash
 pdnsutil create-tsig-key tsigkey hmac-sha256
