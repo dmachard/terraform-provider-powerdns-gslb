@@ -52,14 +52,20 @@ For detailed usage see [provider's documentation page](https://registry.terrafor
 
 ## PowerDNS tuning
 
-Update your `pdns.conf` configuration file  to enable LUA records and DNS update features.
+Update your `pdns.conf` configuration file to enable LUA records and DNS update features.
 
 ```ini
 enable-lua-records=yes
 dnsupdate=yes
 ```
 
-Then enable the `TSIG` mechanism, `AXFR` and `DNSUPDATE` on your dns zone `test.internal`
+PowerDNS 5.1 and later disallow LUA record updates by default. To let this provider manage LUA records through DNS UPDATE, also add:
+
+```ini
+enable-lua-record-updates=yes
+```
+
+Then enable the `TSIG` mechanism, `AXFR` and `DNSUPDATE` on your DNS zone `test.internal`
 
 ```bash
 pdnsutil create-tsig-key tsigkey hmac-sha256
